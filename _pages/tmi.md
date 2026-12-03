@@ -178,7 +178,7 @@ I like teaching and I would love to do more of it. Please reach out!
 
 # 4. Activities
 
-Currently, sports & marimba.
+Currently, Olympic weightlifting.
 
 <details markdown="1">
 <summary>Recreational sports</summary>
@@ -202,12 +202,16 @@ Currently, sports & marimba.
 </details>
 
 <details markdown="1">
-<summary>Weightlifting (since 2024; olympic since 2026) · <a href="https://www.openweightlifting.org/lifter?name=Srihari%20Ganesh&federation=US">Olympic weightlifting meet results on OpenWeightlifting</a></summary>
+<summary>Olympic weightlifting (since 2026) · <a href="https://usaweightlifting.sport80.com/public/rankings/member/69702">meet results on USA Weightlifting</a></summary>
+
+<!-- lifting-results:start -->
 
 | Date         | Meet                                                                                         | Sn 1 | Sn 2 | Sn 3 | CJ 1 | CJ 2 | CJ 3 | Total   | BW (kg) |
 | ------------ | -------------------------------------------------------------------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ------- | ------- |
 | Nov 1, 2026  | [Golden West](https://usaweightlifting.sport80.com/public/rankings/results/7566)             | 67   | 70   | 73   | 90   | 93   | 96   | **169** | 85.5    |
 | May 17, 2026 | [Hassle Free Last Chance](https://usaweightlifting.sport80.com/public/rankings/results/7382) | 60   | 63   | -66  | 70   | 74   | 78   | **141** | 90      |
+
+<!-- lifting-results:end -->
 
 </details>
 

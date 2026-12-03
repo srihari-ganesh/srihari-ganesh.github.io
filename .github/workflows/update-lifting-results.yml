@@ -1,0 +1,57 @@
+name: Update Lifting Results
+
+# Pulls my meet results from USA Weightlifting (Sport80) weekly and opens a PR
+# if the weightlifting table in _pages/tmi.md changed.
+#
+# Setup:
+#   - Repo secret SPORT80_ATHLETE_ID = Sport80 athlete id (from /public/rankings/member/<id>)
+#   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC, after weekend meets are posted
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-lifting-results
+  cancel-in-progress: false
+
+jobs:
+  update-lifting-results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Regenerate lifting results table
+        env:
+          SPORT80_ATHLETE_ID: ${{ secrets.SPORT80_ATHLETE_ID }}
+        run: python bin/update_lifting_results.py
+
+      - name: Open or update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/update-lifting-results
+          delete-branch: true
+          add-paths: _pages/tmi.md
+          commit-message: Update weightlifting results from USA Weightlifting
+          title: Update weightlifting results
+          reviewers: srihari-ganesh
+          body: |
+            Automated update of the weightlifting table in `_pages/tmi.md` from USA Weightlifting (Sport80).
+
+            New meets use Sport80's meet name; rename them in this PR if you like. The script keeps the names already in the table.
