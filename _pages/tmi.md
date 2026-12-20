@@ -206,11 +206,11 @@ Currently, Olympic weightlifting.
 
 <!-- lifting-results:start -->
 
-| Date         | Meet                                                                                                         | Sn 1 | Sn 2 | Sn 3 | CJ 1 | CJ 2 | CJ 3 | Total   | BW (kg) |
-| ------------ | ------------------------------------------------------------------------------------------------------------ | ---- | ---- | ---- | ---- | ---- | ---- | ------- | ------- |
-| Dec 6, 2026  | [2026 California North WSO Championships](https://usaweightlifting.sport80.com/public/rankings/results/7606) | -73  | -73  | 73   | 90   | -95  | 95   | **168** | 86.55   |
-| Nov 1, 2026  | [Golden West](https://usaweightlifting.sport80.com/public/rankings/results/7566)                             | 67   | 70   | 73   | 90   | 93   | 96   | **169** | 85.5    |
-| May 17, 2026 | [Hassle Free Last Chance](https://usaweightlifting.sport80.com/public/rankings/results/7382)                 | 60   | 63   | -66  | 70   | 74   | 78   | **141** | 90      |
+| Date         | Meet                                                                                                         | Sn 1 | Sn 2 | Sn 3 | CJ 1 | CJ 2 | CJ 3 | Total   | BW (kg) | Video                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------ | ---- | ---- | ---- | ---- | ---- | ---- | ------- | ------- | ------------------------------------ |
+| Dec 6, 2026  | [2026 California North WSO Championships](https://usaweightlifting.sport80.com/public/rankings/results/7606) | -73  | -73  | 73   | 90   | -95  | 95   | **168** | 86.55   | [link](https://youtu.be/WU-Jxd_amtM) |
+| Nov 1, 2026  | [Golden West](https://usaweightlifting.sport80.com/public/rankings/results/7566)                             | 67   | 70   | 73   | 90   | 93   | 96   | **169** | 85.5    | [link](https://youtu.be/SFIFYakT60o) |
+| May 17, 2026 | [Hassle Free Last Chance](https://usaweightlifting.sport80.com/public/rankings/results/7382)                 | 60   | 63   | -66  | 70   | 74   | 78   | **141** | 90      | [link](https://youtu.be/llhdXmzluWg) |
 
 <!-- lifting-results:end -->
 

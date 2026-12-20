@@ -7,8 +7,9 @@ The table lives between these markers in the page:
     <!-- lifting-results:start -->
     <!-- lifting-results:end -->
 
-Meet display names already in the table are kept (matched by Sport80 meet id), so
-hand-edited names like "Hassle Free Last Chance" survive. New meets get Sport80's name.
+Meet display names and Video cells already in the table are kept (matched by Sport80
+meet id), so hand-edited names like "Hassle Free Last Chance" and video links survive.
+New meets get Sport80's name and an empty Video cell.
 
 Usage:
     SPORT80_ATHLETE_ID=<id> python bin/update_lifting_results.py [--page _pages/tmi.md]
@@ -26,7 +27,7 @@ import requests
 SITE = "https://usaweightlifting.sport80.com"
 START = "<!-- lifting-results:start -->"
 END = "<!-- lifting-results:end -->"
-HEADERS = ["Date", "Meet", "Sn 1", "Sn 2", "Sn 3", "CJ 1", "CJ 2", "CJ 3", "Total", "BW (kg)"]
+HEADERS = ["Date", "Meet", "Sn 1", "Sn 2", "Sn 3", "CJ 1", "CJ 2", "CJ 3", "Total", "BW (kg)", "Video"]
 
 
 class Sport80:
@@ -95,6 +96,25 @@ def existing_meet_names(table_text):
     return {mid: name for name, mid in re.findall(r"\[([^\]]+)\]\(https://usaweightlifting\.sport80\.com/public/rankings/results/(\d+)\)", table_text)}
 
 
+def existing_videos(table_text):
+    """Map Sport80 meet id -> Video cell from the current table (empty cells are skipped)."""
+    lines = [l for l in table_text.splitlines() if l.strip().startswith("|")]
+    if not lines:
+        return {}
+    split = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
+    header = split(lines[0])
+    if "Video" not in header:
+        return {}
+    col = header.index("Video")
+    videos = {}
+    for line in lines[2:]:
+        cells = split(line)
+        m = re.search(r"/public/rankings/results/(\d+)\)", cells[1] if len(cells) > 1 else "")
+        if m and col < len(cells) and cells[col]:
+            videos[m.group(1)] = cells[col]
+    return videos
+
+
 def render_table(rows):
     widths = [max(len(h), *(len(r[i]) for r in rows)) if rows else len(h) for i, h in enumerate(HEADERS)]
     line = lambda cells: "| " + " | ".join(c.ljust(w) for c, w in zip(cells, widths)) + " |"
@@ -120,6 +140,7 @@ def main():
     except ValueError:
         sys.exit(f"Could not find {START} ... {END} in {args.page}.")
     known = existing_meet_names(old_table)
+    videos = existing_videos(old_table)
 
     api = Sport80()
     history = api.athlete_history(athlete)
@@ -145,6 +166,7 @@ def main():
             fmt_num(h.get("snatch_lift_1")), fmt_num(h.get("snatch_lift_2")), fmt_num(h.get("snatch_lift_3")),
             fmt_num(h.get("c&j_lift_1")), fmt_num(h.get("c&j_lift_2")), fmt_num(h.get("c&j_lift_3")),
             f"**{total}**" if total else "", fmt_num(h.get("body_weight_(kg)")),
+            videos.get(meet_id, ""),
         ])
 
     if unresolved:
