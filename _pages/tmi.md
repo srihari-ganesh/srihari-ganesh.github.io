@@ -262,8 +262,8 @@ Currently, Olympic weightlifting.
     - Snare: Etude No. 1 from Douze Etudes pour Caisse-Claire by Jacques Delecluse ([video](https://youtu.be/2VpnPVWWWSE))
     - Timpani: Exercise No. 57 from Modern Method for Timpani by Saul Goodman ([video](https://youtu.be/UdndWyuaNIM))
   - Duets:
-    - 2+1 (2 players on 1 marimba)
-    - Verve (marimba + bass clarinet)
+    - 2+1 by Ivan Trevino (2 players on 1 marimba)
+    - Verve by Nathan Daughtrey (marimba + bass clarinet)
 
   </details>
 
